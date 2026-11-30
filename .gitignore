@@ -7,3 +7,7 @@ build
 
 # OpenTTD's config/personal dir; only the two .cfg files are tracked
 openttd/*
+.idea
+.DS_Store
+build.xml
+commit-description.md

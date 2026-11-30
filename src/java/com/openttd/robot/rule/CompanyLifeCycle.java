@@ -48,7 +48,7 @@ public class CompanyLifeCycle extends AbstractRule implements CompanyEventListen
     @SuppressWarnings("rawtypes")
     @Override
     public Collection<Class> listEventTypes() {
-        Collection<Class> listEventTypes = new ArrayList();
+        Collection<Class> listEventTypes = new ArrayList<>();
         listEventTypes.add(CompanyEvent.class);
         listEventTypes.add(ChatEvent.class);
         return listEventTypes;

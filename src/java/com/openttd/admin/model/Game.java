@@ -61,7 +61,7 @@ public class Game {
     }
 
     public Collection<Client> getClients(short companyId) {
-        Collection<Client> clients = new ArrayList();
+        Collection<Client> clients = new ArrayList<>();
         for (Client client : getClients()) {
             if (client.getCompanyId() == companyId) {
                 clients.add(client);

@@ -65,7 +65,7 @@ public class HelloWorldDemo {
          */
         @Override
         public Collection<Class> listEventTypes() {
-            Collection<Class> listEventTypes = new ArrayList();
+            Collection<Class> listEventTypes = new ArrayList<>();
             // Register DateEvent here
             listEventTypes.add(DateEvent.class);
             return listEventTypes;

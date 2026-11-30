@@ -86,7 +86,7 @@ public class CompanyEconomyObjective extends AbstractRule implements CompanyEven
     @SuppressWarnings("rawtypes")
     @Override
     public Collection<Class> listEventTypes() {
-        Collection<Class> listEventTypes = new ArrayList();
+        Collection<Class> listEventTypes = new ArrayList<>();
         listEventTypes.add(CompanyEvent.class);
         listEventTypes.add(DateEvent.class);
         listEventTypes.add(ChatEvent.class);

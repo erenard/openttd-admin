@@ -52,7 +52,7 @@ public class ServerAnnouncer extends AbstractRule implements ClientEventListener
 
     @Override
     public Collection<Class> listEventTypes() {
-        Collection<Class> listEventTypes = new ArrayList();
+        Collection<Class> listEventTypes = new ArrayList<>();
         listEventTypes.add(ChatEvent.class);
         listEventTypes.add(ClientEvent.class);
         return listEventTypes;
