@@ -20,7 +20,7 @@ public class ExposeGameInfo extends AbstractRule implements DateEventListener {
 
     @Override
     protected Collection<Class> listEventTypes() {
-        Collection<Class> listEventTypes = new ArrayList();
+        Collection<Class> listEventTypes = new ArrayList<>();
         // Register DateEvent here
         listEventTypes.add(DateEvent.class);
         return listEventTypes;

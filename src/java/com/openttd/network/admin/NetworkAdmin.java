@@ -100,7 +100,7 @@ public class NetworkAdmin extends Thread {
             } catch (Exception e) {
                 log.error(e.getMessage(), e);
             } finally {
-                log.debug("disconneting...");
+                log.debug("disconnecting...");
                 this.socket = null;
                 if (send != null) {
                     send.shutdown();

@@ -96,7 +96,7 @@ public class NetworkClient extends Thread {
             } catch (Exception e) {
                 log.error(e.getMessage(), e);
             } finally {
-                log.debug("disconneting...");
+                log.debug("disconnecting...");
                 if (send != null) {
                     send.shutdown();
                 }

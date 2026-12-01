@@ -11,10 +11,19 @@ plugins {
     id 'java-library'
 }
 
+tasks.wrapper {
+    gradleVersion = "7.5"
+    distributionType = Wrapper.DistributionType.BIN
+}
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(11)
     }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.add('-Xlint:unchecked')
 }
 
 repositories {
@@ -27,13 +36,19 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.8.2'
 
     // This dependency is exported to consumers, that is to say found on their compile classpath.
-    api 'com.google.code.gson:gson:2.2.2'
-    api 'log4j:log4j:1.2.17'
-    api 'org.slf4j:slf4j-api:1.6.6'
-    api 'org.slf4j:slf4j-log4j12:1.6.6'
+    // Logging is the slf4j facade only: the library never picks a backend, so
+    // consumers choose their own binding (openttd-robot and strategyboard ship
+    // slf4j-log4j12 + log4j 1.2 in their lib/).
+    api 'org.slf4j:slf4j-api:2.0.20'
+    api 'com.google.code.gson:gson:2.15.0'
+
+    // Backend for the tests only, configured by test/resources/log4j.xml.
+    // slf4j-reload4j pulls in ch.qos.reload4j:reload4j (the log4j 1.2 drop-in);
+    // its version must match slf4j-api, since a 1.x binding is ignored by 2.x.
+    testRuntimeOnly 'org.slf4j:slf4j-reload4j:2.0.20'
 
     // This dependency is used internally, and not exposed to consumers on their own compile classpath.
-    implementation 'com.google.guava:guava:31.0.1-jre'
+    implementation 'com.google.guava:guava:33.8.0-jre'
 }
 
 tasks.named('test') {
@@ -61,7 +76,8 @@ tasks.register('integrationTest', Test) {
     filter.excludeTestsMatching('com.openttd.client.OpenttdClientIntegrationTest')
 }
 
-task buildGameScript(type: Exec, dependsOn: 'compileJava') {
+tasks.register('buildGameScript', Exec) {
+    dependsOn 'compileJava'
     workingDir "src/squirrel"
     commandLine 'python', 'make_tar.py'
 }

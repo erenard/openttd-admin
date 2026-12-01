@@ -78,7 +78,7 @@ public class TimerObjective extends AbstractRule implements DateEventListener, C
 
     @Override
     public Collection<Class> listEventTypes() {
-        Collection<Class> listEventTypes = new ArrayList();
+        Collection<Class> listEventTypes = new ArrayList<>();
         listEventTypes.add(ChatEvent.class);
         listEventTypes.add(DateEvent.class);
         return listEventTypes;

@@ -9,7 +9,12 @@ port (3979). It is not an app — it is consumed as a jar by `../openttd-robot` 
 - Source the toolchain first: `. /home/eric/www/tools/env.sh` (Temurin JDK 17 + Gradle 7.5).
   Unsourced, Gradle runs on Fedora's OpenJDK 25 and warns about native-access.
 - `gradle jar` → `build/libs/openttd-admin.jar`. The jar bundles no dependencies;
-  consumers supply gson/slf4j/log4j at runtime (`../openttd-robot/lib`, `../strategyboard/lib`).
+  consumers supply gson/slf4j at runtime (`../openttd-robot/lib`, `../strategyboard/lib`).
+  The library codes against the slf4j API only and exports no logging backend: each
+  consumer picks its binding. The tests use `slf4j-reload4j` (`testRuntimeOnly`, which brings
+  `ch.qos.reload4j:reload4j`) and log through `test/resources/log4j.xml`; its version must match
+  `slf4j-api`, because slf4j 2.x ignores 1.x bindings and falls back to NOP.
+  Don't move a binding to `api`/`implementation`.
 - Gradle is the only build. The Ant `build.xml` was removed: its `dist` never worked (`lib/` does
   not exist — the dep jars live in `../openttd-robot/lib`) and its `clean` deleted the same
   `build/` directory Gradle uses, after which Gradle reported tasks `UP-TO-DATE` with no outputs
